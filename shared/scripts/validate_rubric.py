@@ -121,6 +121,76 @@ def _check_groups(groups: list, persona_dir: Path | None, errors: list) -> dict:
     return weights
 
 
+def _check_points(item: dict, where: str, weights: dict, group_points: dict, errors: list):
+    """항목 배점: 평가자 그룹 존재, 0 이상 숫자 > 그룹별 합계 누적"""
+    points = _as_dict(item.get("points"), f"{where}.points", errors)
+    if not points:
+        errors.append(f"{where}.points: 비어 있음")
+    for gid, pt in points.items():
+        if gid not in weights:
+            errors.append(f"{where}.points: 없는 평가자 그룹 {gid!r}")
+        elif not (_is_number(pt) and pt >= 0):
+            errors.append(f"{where}.points.{gid}: 0 이상 숫자여야 함")
+        else:
+            group_points[gid] = group_points.get(gid, 0) + pt
+
+
+def _check_questions(item: dict, where: str, errors: list):
+    """질문 2~3개, 각 질문의 문구와 출처"""
+    questions = _as_list(item.get("questions"), f"{where}.questions", errors)
+    if not 2 <= len(questions) <= 3:
+        errors.append(f"{where}.questions: 2~3개여야 함 (현재 {len(questions)}개)")
+    for j, q in enumerate(questions):
+        qw = f"{where}.questions[{j}]"
+        if not isinstance(q, dict):
+            errors.append(f"{qw}: 매핑이어야 함")
+            continue
+        if not _text(q.get("text")):
+            errors.append(f"{qw}.text: 비어 있음")
+        _check_source(q, qw, errors)
+
+
+def _check_evidence_types(item: dict, where: str, errors: list):
+    """근거 종류: 최소 1개, 아는 종류만"""
+    evidence = _as_list(item.get("evidence_types"), f"{where}.evidence_types", errors)
+    if not evidence:
+        errors.append(f"{where}.evidence_types: 최소 1개 필요")
+    for e in evidence:
+        if e not in EVIDENCE_TYPES:
+            errors.append(f"{where}.evidence_types: 모르는 근거 종류 {e!r}")
+
+
+def _check_anchors(item: dict, where: str, errors: list):
+    """0/5/10점 기준 문장: 비어 있지 않고 관찰 불가 표현 없음"""
+    # YAML은 0/5/10 키를 정수로 읽으므로 문자열로 맞춘다
+    anchors = {str(k): v for k, v in _as_dict(item.get("anchors"), f"{where}.anchors", errors).items()}
+    for k in ANCHOR_KEYS:
+        text = _text(anchors.get(k))
+        if not text:
+            errors.append(f"{where}.anchors.{k}: 비어 있음")
+            continue
+        lowered = text.lower()
+        for word in BANNED_ANCHOR_WORDS:
+            if word in lowered:
+                errors.append(f"{where}.anchors.{k}: 관찰 불가 표현 '{word}' — 보이는 사실로 다시 쓸 것")
+
+
+def _check_caps(item: dict, where: str, errors: list):
+    """상한 규칙: 규칙 문장, 0~9 정수 상한, 해제 조건, 출처"""
+    for j, cap in enumerate(_as_list(item.get("caps"), f"{where}.caps", errors)):
+        cw = f"{where}.caps[{j}]"
+        if not isinstance(cap, dict):
+            errors.append(f"{cw}: 매핑이어야 함")
+            continue
+        if not _text(cap.get("rule")):
+            errors.append(f"{cw}.rule: 비어 있음")
+        if not _is_int_in(cap.get("cap"), 0, 9):
+            errors.append(f"{cw}.cap: 0~9 정수여야 함")
+        if not _text(cap.get("unlock")):
+            errors.append(f"{cw}.unlock: 해제 조건이 필요함")
+        _check_source(cap, cw, errors)
+
+
 def _check_item(item, idx: int, weights: dict, group_points: dict, errors: list):
     if not isinstance(item, dict):
         errors.append(f"items[{idx}]: 매핑이어야 함")
@@ -135,60 +205,11 @@ def _check_item(item, idx: int, weights: dict, group_points: dict, errors: list)
     if item.get("source") == "official" and not _text(item.get("official_text")):
         errors.append(f"{where}.official_text: official 항목은 공고 원문이 필요함")
 
-    points = _as_dict(item.get("points"), f"{where}.points", errors)
-    if not points:
-        errors.append(f"{where}.points: 비어 있음")
-    for gid, pt in points.items():
-        if gid not in weights:
-            errors.append(f"{where}.points: 없는 평가자 그룹 {gid!r}")
-        elif not (_is_number(pt) and pt >= 0):
-            errors.append(f"{where}.points.{gid}: 0 이상 숫자여야 함")
-        else:
-            group_points[gid] = group_points.get(gid, 0) + pt
-
-    questions = _as_list(item.get("questions"), f"{where}.questions", errors)
-    if not 2 <= len(questions) <= 3:
-        errors.append(f"{where}.questions: 2~3개여야 함 (현재 {len(questions)}개)")
-    for j, q in enumerate(questions):
-        qw = f"{where}.questions[{j}]"
-        if not isinstance(q, dict):
-            errors.append(f"{qw}: 매핑이어야 함")
-            continue
-        if not _text(q.get("text")):
-            errors.append(f"{qw}.text: 비어 있음")
-        _check_source(q, qw, errors)
-
-    evidence = _as_list(item.get("evidence_types"), f"{where}.evidence_types", errors)
-    if not evidence:
-        errors.append(f"{where}.evidence_types: 최소 1개 필요")
-    for e in evidence:
-        if e not in EVIDENCE_TYPES:
-            errors.append(f"{where}.evidence_types: 모르는 근거 종류 {e!r}")
-
-    # YAML은 0/5/10 키를 정수로 읽으므로 문자열로 맞춘다
-    anchors = {str(k): v for k, v in _as_dict(item.get("anchors"), f"{where}.anchors", errors).items()}
-    for k in ANCHOR_KEYS:
-        text = _text(anchors.get(k))
-        if not text:
-            errors.append(f"{where}.anchors.{k}: 비어 있음")
-            continue
-        lowered = text.lower()
-        for word in BANNED_ANCHOR_WORDS:
-            if word in lowered:
-                errors.append(f"{where}.anchors.{k}: 관찰 불가 표현 '{word}' — 보이는 사실로 다시 쓸 것")
-
-    for j, cap in enumerate(_as_list(item.get("caps"), f"{where}.caps", errors)):
-        cw = f"{where}.caps[{j}]"
-        if not isinstance(cap, dict):
-            errors.append(f"{cw}: 매핑이어야 함")
-            continue
-        if not _text(cap.get("rule")):
-            errors.append(f"{cw}.rule: 비어 있음")
-        if not _is_int_in(cap.get("cap"), 0, 9):
-            errors.append(f"{cw}.cap: 0~9 정수여야 함")
-        if not _text(cap.get("unlock")):
-            errors.append(f"{cw}.unlock: 해제 조건이 필요함")
-        _check_source(cap, cw, errors)
+    _check_points(item, where, weights, group_points, errors)
+    _check_questions(item, where, errors)
+    _check_evidence_types(item, where, errors)
+    _check_anchors(item, where, errors)
+    _check_caps(item, where, errors)
     return iid or None
 
 
