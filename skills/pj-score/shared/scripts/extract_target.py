@@ -172,7 +172,7 @@ def _quiet_mupdf(mod):
         try:
             getattr(mod.TOOLS, fn)(False)
         except Exception:
-            pass
+            pass  # 끄지 못해도 stderr 출력만 늘 뿐 추출은 계속한다
 
 
 def pick_pdf_backend():
@@ -333,7 +333,7 @@ def extract_pdf(path: Path, pages_spec, backend, ocr, img_dir: Path):
         try:
             rendered = backend.render(path, n, png)
         except Exception:
-            rendered = False
+            rendered = False  # 못 그린 쪽은 아래 chunks에 unreadable로 표시한다
         if rendered:
             pending.append((n, png))
         else:
