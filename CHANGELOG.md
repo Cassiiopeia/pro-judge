@@ -1,7 +1,21 @@
 # Changelog
 
-**현재 버전:** 2.1.3  
-**마지막 업데이트:** 2026-12-19T07:27:22Z  
+**현재 버전:** 2.1.4  
+**마지막 업데이트:** 2026-12-19T09:31:12Z  
+
+---
+
+## [2.1.4] - 2026-12-19
+
+**PR:** #76  
+
+**기타**
+- add target-branch develop to dependabot.yml
+- Bump actions/checkout from 5 to 7
+- Bump actions/upload-pages-artifact from 3 to 5
+- Bump actions/setup-node from 4 to 7
+- Bump actions/github-script from 7 to 9
+- Bump actions/deploy-pages from 4 to 5
 
 ---
 
