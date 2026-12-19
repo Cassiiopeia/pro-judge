@@ -120,3 +120,17 @@ def test_pyyaml_missing(monkeypatch):
     monkeypatch.setitem(sys.modules, "yaml", None)
     with pytest.raises(InputError, match="pip install pyyaml"):
         parse_yaml_text("a: 1", "x")
+
+
+def test_item_sections_report_each_error_in_order(contest_dir):
+    """항목 하나의 배점·질문·근거 종류·기준 문장·상한 규칙 오류가 이 순서로 모두 나온다"""
+    r = load(contest_dir)
+    item = r["items"][0]
+    item.update({"points": {"nope": -1}, "questions": [{"text": ""}], "evidence_types": ["zzz"],
+                 "anchors": {"0": "", "5": "x", "10": "x"}, "caps": [{"rule": "", "cap": 99, "unlock": ""}]})
+    where = f"items[{item['id']}]"
+    errors = [e for e in check(r) if e.startswith(where)]
+    assert [e.split(": ")[0] for e in errors] == [
+        f"{where}.points", f"{where}.questions", f"{where}.questions[0].text", f"{where}.questions[0]",
+        f"{where}.evidence_types", f"{where}.anchors.0", f"{where}.caps[0].rule", f"{where}.caps[0].cap",
+        f"{where}.caps[0].unlock", f"{where}.caps[0]"]

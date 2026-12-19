@@ -1,7 +1,25 @@
 # Changelog
 
-**현재 버전:** 2.1.2  
-**마지막 업데이트:** 2026-11-18T12:05:35Z  
+**현재 버전:** 2.1.3  
+**마지막 업데이트:** 2026-12-19T07:27:22Z  
+
+---
+
+## [2.1.3] - 2026-12-19
+
+**PR:** #68  
+
+**버그 수정**
+- pin the test job to ubuntu-24.04
+
+**개선**
+- split _check_item into five section checks and name the reasons of two silent catches
+
+**문서**
+- add the support page and watch GitHub Actions versions
+
+**기타**
+- fix : release workflow cannot start on public repositories, use pull_request with a same-repository guard
 
 ---
 
