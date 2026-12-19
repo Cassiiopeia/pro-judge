@@ -40,11 +40,11 @@
 # - The version is always synced automatically to the highest one
 # ===================================================================
 
-version: "2.1.2"
-version_code: 18 # app build number
+version: "2.1.3"
+version_code: 19 # app build number
 project_types: ["basic"]   # array of types, first entry is primary, safe to edit by hand
 metadata:
-  last_updated: "2026-11-18 12:05:34"
+  last_updated: "2026-12-19 07:27:21"
   last_updated_by: "Cassiiopeia"
   default_branch: "main"
   integrated_from: "projectops"
