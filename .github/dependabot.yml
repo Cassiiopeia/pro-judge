@@ -3,4 +3,6 @@ updates:
   # 워크플로의 Actions 버전만 감시 (런타임 의존성은 pyyaml 하나라 제외)
   - package-ecosystem: github-actions
     directory: /
+    # 개발은 develop 에서 하고 develop → main 으로 릴리스한다 — Dependabot PR 도 develop 으로 (#74)
+    target-branch: develop
     schedule: {interval: monthly}
