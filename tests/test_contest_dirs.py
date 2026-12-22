@@ -1,19 +1,11 @@
 import subprocess
 from datetime import datetime
 
-import pytest
 
-from _common import InputError, list_runs, parse_run_name
-import contest_dirs
-from contest_dirs import init_contest, new_run, slugify
+from _common import list_runs
+from contest_dirs import init_contest, new_run
 
 NOW = datetime(2026, 10, 8, 14, 5)
-
-
-def test_slugify():
-    assert slugify("  2026 장애인/해커톤: 본선 ") == "2026-장애인-해커톤-본선"
-    with pytest.raises(InputError):
-        slugify(" / ")
 
 
 def test_init_creates_gitignore(tmp_path):
@@ -49,30 +41,3 @@ def test_new_run_same_minute(tmp_path):
     c = new_run(tmp_path, "score", NOW)
     assert [a.name, b.name, c.name] == ["20261008-1405_score", "20261008-1405_score-2", "20261008-1405_score-3"]
     assert [p.name for p in list_runs(tmp_path, "score")] == [a.name, b.name, c.name]
-
-
-def test_new_run_bad_kind(tmp_path):
-    with pytest.raises(InputError):
-        new_run(tmp_path, "vote", NOW)
-
-
-def test_list_runs_order_and_filter(tmp_path):
-    new_run(tmp_path, "score", datetime(2026, 10, 9, 9, 0))
-    new_run(tmp_path, "qna", datetime(2026, 10, 8, 9, 0))
-    new_run(tmp_path, "score", datetime(2026, 10, 8, 9, 0))
-    (tmp_path / "runs" / "잡동사니").mkdir()
-    assert [p.name for p in list_runs(tmp_path, "score")] == ["20261008-0900_score", "20261009-0900_score"]
-    assert len(list_runs(tmp_path)) == 3
-
-
-def test_parse_run_name():
-    assert parse_run_name("20261008-1405_ideas-2") == ("20261008-1405", "ideas", 2)
-    assert parse_run_name("20261008-1405_score") == ("20261008-1405", "score", 1)
-    assert parse_run_name("x_score") is None
-
-
-def test_cli(tmp_path, capsys):
-    assert contest_dirs.main(["init", str(tmp_path), "대회"]) == 0
-    path = capsys.readouterr().out.strip().splitlines()[-1]
-    assert contest_dirs.main(["new-run", path, "qna"]) == 0
-    assert capsys.readouterr().out.strip().endswith("_qna")

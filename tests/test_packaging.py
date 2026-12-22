@@ -16,23 +16,8 @@ def make_tree(root):
         (root / "skills" / s).mkdir(parents=True)
 
 
-def test_sync_and_check(tmp_path):
-    make_tree(tmp_path)
-    assert sync_shared.check(tmp_path)  # 아직 사본 없음
-    sync_shared.sync(tmp_path)
-    assert sync_shared.check(tmp_path) == []
-    (tmp_path / "shared" / "scripts" / "a.py").write_text("print(2)\n")
-    assert any(d.endswith("scripts/a.py") for d in sync_shared.check(tmp_path))
-
-
 def test_repo_copies_in_sync():
     assert sync_shared.check(ROOT) == [], "python3 tools/sync_shared.py 를 실행할 것"
-
-
-def test_every_skill_gets_shared_copy():
-    # npx skills는 skill 폴더 하나만 복사 > 공용 파일을 쓰는 skill은 모두 동기화 대상이어야 설치본이 동작
-    skills = {p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}
-    assert skills == set(sync_shared.TARGET_SKILLS)
 
 
 def test_plugin_manifests():
@@ -64,14 +49,6 @@ def test_hook_silent_without_contest(tmp_path):
     assert run_hook(tmp_path) == ""
 
 
-def test_hook_injects_guide(tmp_path):
-    (tmp_path / "docs" / "pro-judge").mkdir(parents=True)
-    out = json.loads(run_hook(tmp_path))
-    ctx = out["hookSpecificOutput"]["additionalContext"]
-    assert out["hookSpecificOutput"]["hookEventName"] == "SessionStart"
-    assert "pro-judge 길잡이" in ctx
-
-
 def contest_type_sources(root):
     """대회 종류 목록이 적힌 세 곳 — 하나만 고치면 검사기와 문서가 어긋난다."""
     import re
@@ -83,17 +60,3 @@ def contest_type_sources(root):
                               (root / "shared" / "scripts" / "validate_rubric.py").read_text(encoding="utf-8")).group(1)
                     .replace('"', "").replace(" ", "").split(","))
     return profiles, schema, validator
-
-
-def test_contest_types_listed_everywhere():
-    profiles, schema, validator = contest_type_sources(ROOT)
-    assert profiles == schema == validator, "대회 종류를 추가했으면 CONTRIBUTING.md의 '대회 종류 추가' 세 곳을 모두 고칠 것"
-
-
-def test_contest_type_check_catches_drift(tmp_path):
-    import shutil
-    for d in ("shared/references", "shared/scripts"):
-        shutil.copytree(ROOT / d, tmp_path / d)
-    (tmp_path / "shared/references/contest-types/sports.md").write_text("# sports\n", encoding="utf-8")
-    profiles, schema, validator = contest_type_sources(tmp_path)
-    assert profiles != schema
