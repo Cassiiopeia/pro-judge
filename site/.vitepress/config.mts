@@ -16,6 +16,10 @@ for (const dir of ['examples', 'assets']) {
 }
 const GITHUB = 'https://github.com/Cassiiopeia/pro-judge'
 
+// 사이트 맨 위(/pro-judge/)는 VitePress 페이지가 아니라 소개 페이지(site/landing/)다.
+// docs:build 가 VitePress 빌드 뒤에 dist/index.html 로 넣고, 테마(theme/index.ts)는 맨 위로 가는 링크를 새로 연다.
+// 예전 홈의 영상·보고서 링크는 /tour(한눈에 보기)로 옮겼다.
+
 // 흐름도는 mermaid 코드 블록으로 쓴다 — GitHub 이슈·보고서와 같은 문법
 export default withMermaid(defineConfig({
   title: 'PRO-Judge',
@@ -51,6 +55,7 @@ export default withMermaid(defineConfig({
       {
         text: '쓰기',
         items: [
+          { text: '한눈에 보기', link: '/tour' },
           { text: '시작하기', link: '/guide/getting-started' },
           { text: '보고서 읽는 법', link: '/guide/reading-report' },
           { text: '업데이트와 제거', link: '/guide/update' },

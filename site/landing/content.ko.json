@@ -1,0 +1,99 @@
+{
+  "lang": "ko",
+  "page": "index.html",
+  "title": "PRO-Judge: 내기 전에, 그 대회 심사위원에게 먼저",
+  "description": "공고와 심사기준으로 심사위원을 만들어 내 발표자료, 레포, 배포 서비스를 채점하고, 어디를 고치면 몇 점이 오르는지 알려 주는 Agent Skills",
+  "brand": "PRO-Judge",
+  "mark": "J",
+  "accent": "#b4232a", "accent_deep": "#8f1a20", "tint": "#fae0dd", "ring": "#f4cdc9",
+  "repo_url": "https://github.com/Cassiiopeia/pro-judge",
+  "skip": "본문으로 건너뛰기",
+  "nav_label": "페이지 안 이동", "links_label": "다른 페이지",
+  "nav": {"features": "특징", "start": "시작하기", "validation": "검증", "faq": "질문"},
+  "docs": {"label": "문서", "href": "guide/getting-started"},
+  "hero": {
+    "tag": "대회 출품 자료를 채점하는 Agent Skills",
+    "h1_1": "내기 전에,",
+    "h1_em": "심사위원에게",
+    "h1_3": "먼저 채점받기",
+    "lead": "공고와 심사기준을 주면 에이전트가 그 대회의 심사위원이 됩니다. 내 발표자료, 레포, 배포 서비스를 채점하고 <b>어디를 고치면 몇 점이 오르는지</b> 순서대로 알려 줍니다. Claude Code, Codex, Cursor에서 씁니다.",
+    "cta": "설치하고 시작하기", "cta_href": "#start",
+    "second": "실제 보고서 보기", "second_href": "guide/reading-report"
+  },
+  "card": {"title": "Claude Code", "lines": [
+    "{m}# 심사받을 레포에서 말로 시킨다{/m}",
+    "{a}>{/a} 이 대회 나갈 거야 ./공고.pdf",
+    "{a}>{/a} 이 레포 채점해줘",
+    "{a}>{/a} 질의응답 연습하자"
+  ]},
+  "output": {"title": "report.html", "lines": [
+    "총점 {m}24.2 ->{/m} {g}54.3{/g}",
+    "{m}고칠 것, 오르는 점수 순{/m}",
+    "1. 공개SW 활용성   {y}+2.7{/y}",
+    "2. 독창성          {y}+2.5{/y}",
+    "3. 작품 발표       {y}+2.3{/y}"
+  ]},
+  "quote": "수상 여부를 맞히는 도구가 아니라, 자료에서 무엇이 빠졌는지 짚는 진단 도구입니다.",
+  "features": {
+    "title": "한 줄 프롬프트와 다른 점",
+    "lead": "그럴듯한 총평 대신, 공고에서 펼친 점수표와 원문 인용으로 채점하고 고칠 것을 점수로 보여 줍니다.",
+    "items": [
+      {"h": "점수표부터 만든다", "p": "한 줄짜리 심사기준도 판정 질문, 0/5/10점 기준 문장, 상한 규칙으로 펼칩니다. 공고에 없는 규칙은 \"추정\"으로 표시합니다."},
+      {"h": "심사위원마다 따로 채점", "p": "대회 구성에 맞춘 심사위원 페르소나가 서로의 점수를 보지 않고 매깁니다. 의견이 크게 갈린 항목은 경보로 알립니다."},
+      {"h": "규칙은 코드로 강제", "p": "7점 이상은 자료에서 그대로 옮긴 인용이 있어야 합니다. 자료에 없는 인용은 지웁니다. 같은 채점 원자료를 넣으면 늘 같은 숫자가 나옵니다."},
+      {"h": "할 일을 점수로", "p": "\"이 항목을 다음 기준까지 올리면 몇 점, 그 기준 문장은 이것\". 고칠 것을 오르는 점수 순으로 보여 줍니다."},
+      {"h": "못 본 것도 남긴다", "p": "채점 전에 자료를 모으고 빠진 근거를 웹에서 찾거나 하나씩 묻습니다. 끝까지 비는 칸은 근거 장부로 보고서에 그대로 드러납니다."},
+      {"h": "질의응답 연습", "p": "점수가 낮은 곳을 찌르는 질문을 심사위원 말투로 던지고 답변을 판정합니다. 숫자가 자료와 다르면 꼬리 질문으로 확인합니다."}
+    ]
+  },
+  "start": {
+    "title": "설치하고 시작하기",
+    "lead": "Python 3.9 이상이 필요합니다. 업데이트와 제거, PDF 도구 고르기는 <a href=\"guide/getting-started\">시작하기</a> 문서에 있습니다. 새 버전은 <a href=\"https://github.com/Cassiiopeia/pro-judge/releases\">Releases</a>에서 확인하세요.",
+    "steps": [
+      {"h": "PyYAML을 설치합니다", "p": "PDF 발표자료를 채점하려면 PyMuPDF, poppler, pypdf 중 하나를 더 설치합니다.", "tabs": [
+        {"label": "pip", "code": "python3 -m pip install pyyaml"}
+      ]},
+      {"h": "skill을 설치합니다", "p": "두 방식 중 <b>하나만</b> 고릅니다. 둘 다 설치하면 같은 skill이 두 번 잡힙니다.", "tabs": [
+        {"label": "npx skills", "code": "npx skills add Cassiiopeia/pro-judge"},
+        {"label": "Claude Code 플러그인", "code": "/plugin marketplace add Cassiiopeia/pro-judge\n/plugin install pro-judge@pro-judge"}
+      ]},
+      {"h": "말로 시킵니다", "p": "명령어를 외울 필요는 없습니다. <code>/pj-score</code>처럼 skill을 바로 불러도 됩니다.", "tabs": [
+        {"label": "대회 등록", "code": "이 대회 나갈 거야 https://example.com/공고.pdf"},
+        {"label": "자료 채점", "code": "발표자료 몇 점이야? ./slides.pdf"},
+        {"label": "질의응답", "code": "질의응답 연습하자"}
+      ]}
+    ]
+  },
+  "table": {
+    "id": "validation",
+    "title": "실제 수상 결과로 검증",
+    "lead": "채점하는 심사위원에게는 수상 여부를 알려 주지 않았습니다. 맞히지 못한 결과도 공개합니다.",
+    "head": ["대회와 방식", "결과"],
+    "rows": [
+      ["2025 오픈소스 개발자대회, pro-judge", "수상팀이 높게 나온 쌍 29 / 36", "ok"],
+      ["같은 대회, 한 줄 프롬프트", "26 / 36", "ac"],
+      ["같은 대회, 우연", "18 / 36", "warn"],
+      ["2025 장애인 분야 해커톤, 장관상 2팀", "1팀만 1위", "bad"]
+    ],
+    "note": "표본이 작아(12팀, 8팀) 숫자는 경향으로만 읽습니다. 자세한 내용은 <a href=\"validation\">검증 결과</a>에 있습니다."
+  },
+  "faq": {
+    "title": "자주 묻는 질문",
+    "items": [
+      {"q": "수상 여부를 맞혀 주나요?", "a": "아닙니다. 자료로 드러나는 차이(기여 경로, 라이선스, 비교 대상, 실증 숫자)는 잘 잡지만, 발표와 현장 시연의 인상은 보지 못합니다. 자료에서 무엇이 빠졌는지 짚는 진단 도구입니다."},
+      {"q": "promptfoo나 DeepEval과 무엇이 다른가요?", "a": "그 도구들은 LLM 출력을 테스트하는 범용 평가 프레임워크입니다. pro-judge는 사람이 만든 출품 자료를 특정 대회의 심사석에서 보는 눈으로 채점하고 다음에 고칠 것을 냅니다. <a href=\"guide/compare\">비슷한 도구와의 차이</a>를 보세요."},
+      {"q": "결과는 어디에 남나요?", "a": "<code>docs/pro-judge/&lt;대회&gt;/</code>에 점수표, 심사위원, 회차별 보고서가 쌓입니다. 기본으로 git에 올라가지 않고, 팀과 공유하려면 <code>docs/pro-judge/.gitignore</code>를 지웁니다."},
+      {"q": "보고서는 어떻게 읽나요?", "a": "이 레포를 「제10회 공개SW 개발자대회」 심사기준으로 채점한 실제 보고서로 <a href=\"guide/reading-report\">보고서 읽는 법</a>에서 설명합니다. 영상은 <a href=\"tour\">한눈에 보기</a>에 있습니다."},
+      {"q": "업데이트는 어떻게 하나요?", "a": "<code>npx skills update</code> 또는 <code>/plugin marketplace update pro-judge</code>입니다. v2.0.0은 이전 버전과 호환되지 않으니 <a href=\"guide/update\">업데이트와 제거</a>를 먼저 읽어 주세요."}
+    ]
+  },
+  "links": [
+    {"label": "문서", "href": "guide/getting-started"},
+    {"label": "소스", "href": "https://github.com/Cassiiopeia/pro-judge"},
+    {"label": "릴리스", "href": "https://github.com/Cassiiopeia/pro-judge/releases"},
+    {"label": "이슈", "href": "https://github.com/Cassiiopeia/pro-judge/issues"}
+  ],
+  "back_top": "맨 위로",
+  "footnote": "Apache-2.0 License. 만든 사람 @Cassiiopeia.",
+  "choose": "방식 고르기", "copy": "복사", "copied": "복사했어요.", "copy_failed": "복사하지 못했어요. 직접 선택해 주세요."
+}

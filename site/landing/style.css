@@ -1,0 +1,225 @@
+/* 영문은 Manrope(Latin), 한글은 Pretendard. 강조색은 페이지마다 content.json 의 accent 로 바뀐다. */
+@font-face { font-family: Manrope; src: url(img/manrope-latin.woff2); font-weight: 200 800; font-display: swap }
+:root {
+  --paper: #fcfaf3;
+  --ink: #141522;
+  --quiet: #4e505d;
+  --line: #d7d6d0;
+  --sun: #ffdc5a;
+  --spring: cubic-bezier(.19,1.25,.34,1);
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box }
+html:lang(ko) { word-break: keep-all }
+body { color: var(--ink); background: var(--paper); font: 500 17px/1.6 Manrope, "Pretendard Variable", Pretendard, sans-serif; letter-spacing: -.02em; overflow-wrap: anywhere }
+body, h1, h2, h3, p, blockquote, ol, figure, pre { margin: 0 }
+h1, h2, h3, blockquote, .lead { text-wrap: balance }
+h1, h2, h3 { font-weight: 820; line-height: 1.15; letter-spacing: -.055em }
+h2 { font-size: clamp(36px, 4vw, 58px) }
+h3 { font-size: 21px; letter-spacing: -.03em; line-height: 1.35 }
+p { text-wrap: pretty }
+img { height: auto }
+a { min-width: 44px; justify-content: center; text-decoration: none; color: inherit; display: inline-flex; align-items: center; min-height: 44px; gap: .6em; font-weight: 750 }
+a:hover, summary:hover { color: var(--accent) }
+a span { font: 1.3em/1 Arial, sans-serif }
+p a, td a, summary + p a { display: inline; min-height: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+code { font-family: var(--mono); font-size: .9em }
+p code, td code, th code, li > p code { background: #ece9df; border-radius: 6px; padding: .1em .35em }
+:focus-visible, label:has(:focus-visible) { outline: solid 3px #00717d; outline-offset: 4px }
+.skip { position: absolute; left: -100vw; padding: 8px; background: white; z-index: 2 }
+.skip:focus { left: 10px }
+.wrap { width: min(1184px, 88%); margin-inline: auto }
+header, nav, .brand, .actions, footer .wrap { display: flex; align-items: center }
+header { height: 94px; justify-content: space-between; font-size: 16px }
+nav { gap: clamp(22px, 3vw, 40px) }
+.brand { gap: 10px; font-size: 27px; font-weight: 850; letter-spacing: -.06em }
+.brand img { width: 38px }
+.pill { background: var(--ink); color: white; border-radius: 40px; padding: 0 23px; height: 48px }
+.pill:hover { background: var(--accent); color: white }
+
+.hero { display: grid; grid-template-columns: 47% 53%; align-items: center; padding-block: clamp(56px, 6vw, 96px) clamp(70px, 7vw, 104px) }
+.pitch { padding-bottom: 20px }
+.tag { display: flex; gap: 10px; align-items: center; font-size: 16px; font-weight: 720; color: var(--accent) }
+.tag::before { content: ''; width: 10px; height: 10px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 4px var(--ring); margin-left: 4px; flex: none }
+h1 { font-size: clamp(44px, 5.9vw, 80px); line-height: 1.26; margin: 20px 0 30px; letter-spacing: -.058em; word-spacing: .04em; font-weight: 850 }
+:lang(en) h1 { font-size: clamp(42px, 5.2vw, 70px); line-height: 1.16 }
+em { font-style: normal; position: relative; color: var(--accent); white-space: nowrap }
+em svg { position: absolute; width: 103%; height: .2em; left: -1%; top: 90% }
+.lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: var(--quiet); margin: 20px 0; max-width: 25em }
+.actions { gap: 28px; margin-top: 34px; font-size: 18px; flex-wrap: wrap }
+.actions .pill { background: var(--accent); height: 60px; padding-inline: 29px }
+.actions .pill:hover { background: var(--accent-deep) }
+
+/* 무대: 점 배경 위에 코드 종이와 출력 화면을 겹쳐 붙인다. */
+.stage { position: relative; isolation: isolate; padding: 6% 4% 10% 8% }
+.stage::before {
+  content: ''; position: absolute; inset: -8% -6% 0; z-index: -1;
+  background: radial-gradient(#a5a2a0 1px, transparent 1.3px) 0 0 / 18px 18px;
+  mask-image: radial-gradient(ellipse, #000 34%, transparent 74%);
+}
+.win { border-radius: 22px; overflow: hidden; box-shadow: 0 1px 3px #24203314, 0 12px 28px -8px #3b2c2726, 0 30px 42px -20px #3b2c2726 }
+.win figcaption { display: flex; align-items: center; gap: 7px; padding: 14px 18px; font: 700 13px/1 var(--mono); letter-spacing: 0 }
+.win figcaption i { width: 11px; height: 11px; border-radius: 50%; background: #ff6b5c }
+.win figcaption i:nth-child(2) { background: #ffc43d }
+.win figcaption i:nth-child(3) { background: #35c46b }
+.win figcaption span { margin-left: 8px; opacity: .7 }
+.win pre { padding: 4px 22px 22px; font: 500 clamp(12.5px, 1.12vw, 15px)/1.7 var(--mono); letter-spacing: 0; white-space: pre-wrap; word-break: break-word }
+.win code { font-size: 1em }
+.paper { background: white; border: 1px solid #20203317; transform: rotate(-2.5deg) }
+.paper figcaption { border-bottom: 1px solid #ececf0; margin-bottom: 14px }
+.ink { background: var(--ink); color: #e9e9f2; width: 82%; margin: -3% -2% 0 auto; transform: rotate(2deg); position: relative }
+.ink figcaption span { color: #c9c9d6 }
+.ac { color: var(--accent); font-weight: 700 }
+.ink .ac { color: color-mix(in srgb, var(--accent) 45%, white) }
+.mu { color: #8a8b97 }
+.ok { color: #178655; font-weight: 700 }
+.ink .ok { color: #5ee29b }
+.bad { color: #d4373a; font-weight: 700 }
+.ink .bad { color: #ff8a80 }
+.warn { color: #c46a0d; font-weight: 700 }
+.ink .warn { color: #ffc46b }
+.tape {
+  position: absolute; z-index: 2; width: 30%; height: 7%; top: 2%; left: 38%; transform: rotate(-6deg); pointer-events: none;
+  background: repeating-linear-gradient(90deg,#ffffff35 0 2px, transparent 2px 9px), repeating-linear-gradient(#ffffff35 0 2px,transparent 2px 9px), #ffda56df;
+  clip-path: polygon(0 0,100% 0,98% 16%,100% 32%,98% 50%,100% 67%,98% 83%,100% 100%,0 100%,2% 83%,0 67%,2% 50%,0 32%,2% 16%);
+}
+.sparks, .rays { position: absolute; pointer-events: none }
+.sparks { width: 12%; left: -2%; bottom: 8% ; transform: rotate(-12deg) }
+.rays { width: 12%; right: -3%; top: -2% }
+
+.say { background: var(--tint); padding-block: clamp(56px, 7vw, 96px) }
+.quote { display: flex; gap: 22px; align-items: center; max-width: 940px }
+.badge { flex: none; width: 76px; height: 76px; border-radius: 50%; background: white; display: grid; place-items: center; font-size: 34px; font-weight: 850; color: var(--accent); box-shadow: 0 6px 16px #0000001a }
+blockquote { border-radius: 32px 32px 32px 5px; padding: .8em 1em; font-size: clamp(22px, 2.6vw, 36px); color: white; background: var(--accent); font-weight: 750; letter-spacing: -.05em; line-height: 1.3 }
+blockquote code { font-size: .8em; background: #ffffff2a; border-radius: 8px; padding: .05em .3em }
+
+#features, #start, #faq, .chapter[id] { padding-block: clamp(72px, 9vw, 124px) }
+.intro { max-width: 760px }
+.cards { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px }
+.card { background: white; border: 1px solid #20203317; border-radius: 22px; padding: 28px; box-shadow: 0 1px 3px #24203310, 0 14px 26px -16px #3b2c2730 }
+.card b { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--tint); color: var(--accent); font-weight: 850; font-size: 15px; margin-bottom: 16px }
+.card p { margin-top: 8px; color: var(--quiet) }
+.card:nth-child(3n+2) { transform: rotate(.8deg) }
+.card:nth-child(3n) { transform: rotate(-.6deg) }
+
+.chapter { display: grid; grid-template-columns: 38% 55%; justify-content: space-between; align-items: start }
+#start { background: var(--accent); color: white }
+#start .lead, #start small, #start p { color: white }
+#start p code { background: #ffffff26 }
+#start p a { color: white }
+.switch { display: inline-flex; background: white; border: 1px solid #191a2824; padding: 5px; border-radius: 42px; box-shadow: 0 4px 9px #0001; margin-top: 14px; color: var(--ink); flex-wrap: wrap }
+label { display: grid; position: relative; border-radius: 42px; cursor: pointer; font-weight: 780; font-size: 15px }
+input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+label span { border-radius: inherit; padding: 0 18px; min-height: 40px; display: grid; place-items: center; min-width: 88px }
+input:checked + span { background: var(--ink); color: white }
+label:hover input:not(:checked) + span { background: #eff0ff }
+#start label:has(:focus-visible) { outline-color: #ffdc43; outline-offset: 7px }
+ol { padding-left: 50px; list-style: none; counter-reset: steps }
+li { counter-increment: steps; position: relative }
+li + li { margin-top: 30px }
+li::before { content: counter(steps); position: absolute; left: -50px; top: -1px; border-radius: 50%; background: var(--sun); color: var(--ink); font-weight: 800; width: 32px; height: 32px; text-align: center; line-height: 32px }
+li p { margin-top: 8px }
+.command { display: flex; background: var(--ink); border-radius: 16px; padding: 14px 14px 14px 18px; gap: 12px; align-items: center; margin-top: 14px }
+.command code { font-size: 15px; user-select: all; flex: 1; white-space: pre-wrap; word-break: break-word; color: #f2f2f7 }
+.command code[hidden] { display: none }
+button { cursor: pointer; font: inherit; font-weight: 700; background: white; border-radius: 10px; min-height: 44px; border: none; padding: 0 16px; color: var(--ink); flex: none }
+button:focus-visible, footer a:focus-visible { outline-color: #ffdc43 }
+#start small { min-height: 22px; margin-top: 4px }
+
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 16px }
+td, th { padding: 14px 8px 14px 0; border-bottom: 1px solid var(--line); font-weight: 600; vertical-align: top }
+td { width: 42%; color: var(--quiet) }
+thead th { border-color: var(--ink); font-weight: 800 }
+td span { display: flex; align-items: baseline; gap: 9px }
+td span::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #74747c; flex: none; transform: translateY(-1px) }
+td .ok, td .bad, td .warn, td .ac { font-weight: 600; color: var(--quiet) }
+td .ok::before { background: #178655 }
+td .warn::before { background: #e68424 }
+td .bad::before { background: #d4373a }
+td .ac::before { background: var(--accent) }
+.reads { margin-top: 22px; color: var(--quiet) }
+#faq { border-top: 1px solid var(--line) }
+details { border-bottom: 1px solid var(--line) }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; padding-block: 16px; font-weight: 740; font-size: 19px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: '+'; font-size: 25px }
+details[open] summary::after { content: '−' }
+details p { margin-bottom: 24px; color: var(--quiet) }
+footer { background: var(--ink); padding-block: 48px; color: white }
+footer .wrap { flex-wrap: wrap; gap: 14px 30px }
+footer .brand { margin-right: auto }
+footer a:hover { color: #ffdc43 }
+footer small { display: block; color: #d3d4df; width: 100%; font-size: 14px }
+small { display: block; color: var(--quiet); font-size: 14px }
+
+@media (max-width: 1020px) {
+  .wrap { width: 91% }
+  .hero { grid-template-columns: 1fr 1fr; gap: 20px }
+  .chapter { grid-template-columns: 40% 56% }
+  .cards { grid-template-columns: repeat(2, 1fr) }
+  header { font-size: 15px }
+  nav { gap: 18px }
+  .pill { padding-inline: 16px }
+}
+@media (max-width: 850px) {
+  header nav:first-of-type { display: none }
+  header { height: 76px }
+  .hero { grid-template-columns: 1fr; padding: 22px 0 60px; gap: 40px }
+  .pitch, .stage { width: min(100%, 560px); margin-inline: auto }
+  h1, :lang(en) h1 { font-size: min(9.4vw, 62px) }
+  .chapter { grid-template-columns: 100%; gap: 32px; max-width: 620px; margin-inline: auto }
+  #start .chapter { max-width: 620px }
+  .cards { grid-template-columns: 1fr; max-width: 620px }
+  .intro { max-width: 620px }
+  #features { width: min(620px, 91%) }
+  h2 { font-size: min(8.6vw, 44px) }
+  .win pre { font-size: 13px }
+  footer .brand { width: 100%; justify-content: start }
+}
+@media (max-width: 540px) {
+  body { font-size: 16px }
+  .wrap { width: 89% }
+  header { height: 70px; font-size: 14px }
+  .brand { font-size: 22px; gap: 6px }
+  .brand img { width: 30px }
+  .pill { padding-inline: 14px; height: 44px }
+  .tag { font-size: 14px }
+  h1, :lang(en) h1 { font-size: 11.4vw; margin: 10px 0 16px }
+  .actions { margin-top: 16px; gap: 16px; font-size: 15px }
+  .stage { padding: 4% 2% 10% 4% }
+  .win pre { font-size: 12px; padding: 2px 14px 16px }
+  .win figcaption { padding: 11px 14px }
+  .badge { width: 54px; height: 54px; font-size: 24px }
+  blockquote { font-size: 20px; border-radius: 22px 22px 22px 3px }
+  .quote { gap: 12px; align-items: end }
+  h3, summary { font-size: 18px }
+  #features, #start, #faq, .chapter[id] { padding-block: 58px }
+  ol { padding-left: 36px }
+  li::before { left: -36px; width: 26px; height: 26px; line-height: 26px }
+  .command { flex-direction: column; align-items: stretch }
+  .command code { font-size: 13px }
+  label span { min-width: 72px; padding-inline: 13px }
+  table { font-size: 14px }
+  footer .wrap { gap: 8px 16px; font-size: 14px }
+}
+
+/* 기본은 다 보이는 상태. 모션을 허용한 경우에만 종이를 붙이는 순서를 보여 준다. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .pill, .brand img, .card { transition: transform .45s var(--spring) }
+  .pill:hover { transform: translateY(-3px) }
+  .brand:hover img { transform: rotate(-20deg) }
+  .card:hover { transform: translateY(-5px) rotate(0) }
+  .paper { animation: tilt .8s .15s var(--spring) backwards }
+  .ink { animation: rise .8s .35s var(--spring) backwards }
+  .tape, .sparks, .rays { animation: stamp .55s .6s var(--spring) both }
+  .quote.land { animation: ink .6s var(--spring) }
+  .card.land { animation: settle .7s var(--spring) backwards }
+  .card.land:nth-child(2) { animation-delay: .08s }
+  .card.land:nth-child(3) { animation-delay: .16s }
+}
+@keyframes tilt { from { transform: rotate(0) translateY(18px); opacity: 0 } }
+@keyframes rise { from { transform: translateY(40px) rotate(6deg); opacity: 0 } }
+@keyframes stamp { from { transform: rotate(-14deg) scale(1.3); opacity: 0 } }
+@keyframes ink { from { transform: translateY(14px); opacity: 0 } }
+@keyframes settle { from { transform: translateY(30px) rotate(3deg); opacity: 0 } }

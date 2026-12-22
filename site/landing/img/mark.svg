@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <path fill="#b4232a" d="M24 3c12 0 21 6 21 19 0 15-8 23-22 23C10 45 3 37 3 24 3 10 11 3 24 3Z"/>
+  <circle cx="39" cy="9" r="5" fill="#ffdc5a" stroke="#141522" stroke-width="2.5"/>
+  <text x="23.5" y="33" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="26" fill="#fff">J</text>
+</svg>
