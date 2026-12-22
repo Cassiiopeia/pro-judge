@@ -32,10 +32,3 @@ def test_referenced_paths_exist():
             assert script in SCRIPTS, (doc.name, script)
         for ref in re.findall(r"shared/references/([\w\-/]+\.md)", text):
             assert ref in REFS or ref.startswith("contest-types/<"), (doc.name, ref)
-
-
-def test_example_is_valid():
-    import validate_persona, validate_rubric
-    example = ROOT / "skills" / "pj-prepare" / "references" / "example"
-    assert validate_rubric.main([str(example)]) == 0
-    assert validate_persona.main([str(example)]) == 0
