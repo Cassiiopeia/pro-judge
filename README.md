@@ -5,7 +5,7 @@
 공고와 심사기준을 주면 에이전트가 그 대회의 심사위원이 된다. 내 발표자료·레포·배포 서비스를 채점하고,
 **어디를 고치면 몇 점이 오르는지** 순서대로 알려 준다. Claude Code·Codex·Cursor에서 쓰는 Agent Skills다.
 
-**문서 사이트 → https://cassiiopeia.github.io/pro-judge/**
+**웹사이트 → https://cassiiopeia.github.io/pro-judge/** · [문서](https://cassiiopeia.github.io/pro-judge/guide/getting-started)
 
 <p align="center">
   <img src="assets/report-desktop.png" alt="채점 보고서 — 총점, 항목별 막대, 고칠 것 순위" width="720">
@@ -36,7 +36,7 @@ Claude Code 플러그인으로 설치하려면 `/plugin marketplace add Cassiiop
 | 질의응답 연습 | `질의응답 연습하자` | `pj-qna` |
 
 <p align="center">
-  <a href="https://cassiiopeia.github.io/pro-judge/#대화로-쓴다"><img src="assets/conversation-demo.png" alt="Claude Code에서 채점 결과를 요약하고 질의응답을 연습하는 실제 대화" width="720"></a>
+  <a href="https://cassiiopeia.github.io/pro-judge/tour#대화로-쓴다"><img src="assets/conversation-demo.png" alt="Claude Code에서 채점 결과를 요약하고 질의응답을 연습하는 실제 대화" width="720"></a>
 </p>
 <p align="center"><sub>실제 대화 2분 영상(편집 없음) — 이미지를 누르면 문서 사이트에서 재생된다</sub></p>
 

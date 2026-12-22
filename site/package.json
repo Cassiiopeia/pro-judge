@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev .",
-    "docs:build": "vitepress build .",
+    "docs:build": "vitepress build . && python3 landing/build.py .vitepress/dist",
     "docs:preview": "vitepress preview ."
   },
   "devDependencies": {
