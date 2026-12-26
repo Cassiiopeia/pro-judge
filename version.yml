@@ -51,10 +51,11 @@ metadata:
   integration_date: "2026-10-08"
   template:
     source: "projectops"
-    version: "4.36.4"
+    version: "4.211.0"
+    full_version: "4.36.4"
     mode: "full"   # install scope (full/version/workflows), used when re-running update mode
     integrated_date: "2026-10-08"
-    last_update_date: "2026-10-08"
+    last_update_date: "2026-12-26"
     options:
       intent: "none"   # project kind (app/library/both/none/manual), drives the deploy questions
       deploy: "none"
