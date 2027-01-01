@@ -55,7 +55,7 @@ jobs:
           npm run docs:build
 
       - name: Pages 설정
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: 아티팩트 업로드
         uses: actions/upload-pages-artifact@v5
